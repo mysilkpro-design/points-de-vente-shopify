@@ -1,0 +1,49 @@
+{% comment %}
+  MYSILK - Page Professionnels : liste de points (arguments ou étapes numérotées).
+{% endcomment %}
+<section class="ms-pp" style="--ms-pp-bg: {{ section.settings.bg }}; --ms-pp-ink: {{ section.settings.ink }}; --ms-pp-accent: {{ section.settings.accent }};">
+  <div class="ms-pp__inner">
+    <h2 class="ms-pp__title">{{ section.settings.title }}</h2>
+    {%- if section.settings.numbered -%}<ol class="ms-pp__grid" role="list">{%- else -%}<ul class="ms-pp__grid" role="list">{%- endif -%}
+      {%- for block in section.blocks -%}
+        <li class="ms-pp__item" {{ block.shopify_attributes }}>
+          {%- if section.settings.numbered -%}<span class="ms-pp__num" aria-hidden="true">{{ forloop.index }}</span>{%- endif -%}
+          <p class="ms-pp__text">{{ block.settings.text }}</p>
+        </li>
+      {%- endfor -%}
+    {%- if section.settings.numbered -%}</ol>{%- else -%}</ul>{%- endif -%}
+  </div>
+</section>
+<style>
+  .ms-pp{background:var(--ms-pp-bg);color:var(--ms-pp-ink);padding:64px 22px}
+  .ms-pp__inner{max-width:1100px;margin:0 auto}
+  .ms-pp__title{margin:0 0 36px;text-align:center;font-family:var(--font-accent--family,'Playfair Display',serif);font-weight:400;font-size:clamp(30px,6vw,46px);line-height:1.15;color:var(--ms-pp-ink);text-wrap:balance}
+  .ms-pp__grid{list-style:none;margin:0;padding:0;display:grid;gap:28px}
+  .ms-pp__item{margin:0;padding:24px 0 0;border-top:1px solid var(--ms-pp-accent);text-align:center}
+  .ms-pp__num{display:block;margin:0 0 12px;font-family:var(--font-accent--family,'Playfair Display',serif);font-size:44px;line-height:1;color:var(--ms-pp-accent)}
+  .ms-pp__text{margin:0 auto;max-width:22em;font-size:17px;line-height:1.6;text-wrap:balance}
+  @media (min-width:750px){
+    .ms-pp{padding:96px 40px}
+    .ms-pp__title{margin-bottom:52px}
+    .ms-pp__grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+  }
+</style>
+{% schema %}
+{
+  "name": "Pro · Points",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Titre", "default": "Pourquoi proposer Mysilk ?" },
+    { "type": "checkbox", "id": "numbered", "label": "Numéroter les points", "default": false },
+    { "type": "color", "id": "bg", "label": "Fond", "default": "#EDEBE7" },
+    { "type": "color", "id": "ink", "label": "Texte", "default": "#2B1E16" },
+    { "type": "color", "id": "accent", "label": "Accent", "default": "#2B1E16" }
+  ],
+  "blocks": [
+    { "type": "point", "name": "Point", "settings": [
+      { "type": "text", "id": "text", "label": "Texte", "default": "Votre texte" }
+    ] }
+  ],
+  "presets": [{ "name": "Pro · Points", "blocks": [{ "type": "point" }, { "type": "point" }, { "type": "point" }] }]
+}
+{% endschema %}

@@ -1,0 +1,43 @@
+{
+  "sections": {
+    "ouverture": {
+      "type": "mysilk-cercle-ouverture",
+      "settings": {
+        "image": "shopify://shop_images/472180B7-9396-43D0-9103-17CC580FFC60.png",
+        "focal": "center",
+        "eyebrow": "",
+        "title": "Devenez revendeur Mysilk",
+        "text": "<p>Vous avez un salon, un institut, une pharmacie ou une boutique ? Proposez à vos clientes nos accessoires en soie naturelle : bonnets, taies d’oreiller, masques de nuit, chouchous.</p>",
+        "cta_label": "Devenir revendeur",
+        "cta_link": "#formulaire-pro",
+        "note": "",
+        "accent": "#F1D08D"
+      }
+    },
+    "pourquoi": {
+      "type": "mysilk-pro-points",
+      "blocks": {
+        "p1": { "type": "point", "settings": { "text": "Des produits en soie naturelle, faciles à présenter en boutique" } },
+        "p2": { "type": "point", "settings": { "text": "Un pack pour démarrer, à partir de 99 € HT" } },
+        "p3": { "type": "point", "settings": { "text": "Une marque solidaire, avec une histoire à raconter à vos clientes" } }
+      },
+      "block_order": ["p1", "p2", "p3"],
+      "settings": { "title": "Pourquoi proposer Mysilk ?", "numbered": false, "bg": "#EDEBE7", "ink": "#2B1E16", "accent": "#2B1E16" }
+    },
+    "etapes": {
+      "type": "mysilk-pro-points",
+      "blocks": {
+        "e1": { "type": "point", "settings": { "text": "Vous remplissez le formulaire" } },
+        "e2": { "type": "point", "settings": { "text": "Nous vous recontactons pour parler de votre activité" } },
+        "e3": { "type": "point", "settings": { "text": "Vous recevez votre première commande" } }
+      },
+      "block_order": ["e1", "e2", "e3"],
+      "settings": { "title": "Comment ça marche ?", "numbered": true, "bg": "#F1D08D", "ink": "#2B1E16", "accent": "#2B1E16" }
+    },
+    "formulaire": {
+      "type": "mysilk-pro-formulaire",
+      "settings": {}
+    }
+  },
+  "order": ["ouverture", "pourquoi", "etapes", "formulaire"]
+}

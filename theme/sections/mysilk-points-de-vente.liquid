@@ -1,0 +1,112 @@
+{% comment %}
+  MYSILK - Où trouver Mysilk : carte de France (La Réunion en encadré) avec repères A, B, C… et liste des adresses.
+  Position d'un repère : gauche de 0 à 600, haut de 20 à 675.
+{% endcomment %}
+{%- assign letters = 'A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z' | split: ',' -%}
+<section class="ms-pv" style="--ms-pv-bg: {{ section.settings.bg }}; --ms-pv-ink: {{ section.settings.ink }}; --ms-pv-accent: {{ section.settings.accent }}; --ms-pv-pin: {{ section.settings.pin }};">
+  <div class="ms-pv__inner">
+    <header class="ms-pv__head">
+      <h1 class="ms-pv__title">{{ section.settings.title }}</h1>
+      {%- if section.settings.text != blank -%}<div class="ms-pv__intro">{{ section.settings.text }}</div>{%- endif -%}
+    </header>
+    <div class="ms-pv__cols">
+      <svg class="ms-pv__map" viewBox="0 20 600 655" role="group" aria-label="Carte des points de vente">
+        <path class="ms-pv__land" d="M298,30L300,39L305,48L315,48L323,54L325,63L335,64L339,74L348,73L356,77L358,87L367,95L375,91L380,82L380,92L382,102L391,105L399,110L405,118L414,116L423,120L432,118L443,121L449,130L456,137L465,138L475,136L485,139L495,141L504,143L504,153L497,161L495,170L493,179L488,190L489,200L488,209L487,218L486,227L478,233L469,230L463,237L463,247L457,254L449,261L447,270L441,277L436,286L437,295L431,303L442,303L443,293L453,289L462,290L464,299L466,308L472,316L467,324L469,333L474,343L477,352L472,359L463,363L464,372L470,379L477,387L471,395L471,404L475,412L487,417L499,417L503,425L497,434L493,442L485,446L478,452L473,460L465,465L464,474L454,477L445,480L436,479L426,477L416,474L409,466L400,468L406,460L398,455L392,463L386,456L389,465L379,466L364,461L355,456L345,464L336,472L325,475L319,483L316,492L316,502L317,511L322,518L312,518L303,521L295,526L286,521L276,523L267,519L262,511L253,507L245,503L236,500L227,498L218,495L216,504L207,504L197,501L186,502L180,496L169,495L161,491L151,487L143,483L136,477L132,468L123,465L126,457L131,448L135,436L138,425L141,409L143,398L146,389L147,363L149,354L151,342L159,345L165,353L166,363L172,371L167,353L164,344L157,337L150,331L151,322L153,313L150,304L153,295L144,293L135,289L128,282L124,273L118,266L120,257L114,248L118,239L127,242L117,237L108,238L107,229L100,223L90,222L82,218L74,212L66,207L57,205L50,199L42,203L36,197L29,191L37,185L30,179L39,175L30,171L23,166L28,158L37,155L46,154L55,155L65,155L72,148L81,148L90,149L95,157L101,165L110,162L119,164L128,168L134,159L141,165L150,163L145,156L145,147L144,138L143,128L137,120L137,111L134,102L145,106L154,104L157,112L161,121L174,124L184,125L196,130L204,127L215,122L207,117L211,107L219,103L230,97L248,93L256,87L261,79L263,70L265,60L263,51L265,41L276,35L290,32ZM548,524L547,515L551,507L558,501L566,497L575,494L577,485L580,476L584,486L583,496L587,505L589,515L590,525L585,535L585,546L584,555L581,564L571,565L562,562L565,553L555,551L559,543L550,538L554,530Z"/>
+        <rect class="ms-pv__box" x="10" y="535" width="150" height="132" rx="12"/>
+        <path class="ms-pv__land" d="M121,589L128,593L130,597L128,603L126,614L126,620L124,626L116,627L109,629L102,630L94,630L87,629L80,624L70,621L65,617L59,615L52,607L49,600L43,587L40,580L41,575L47,570L49,565L49,560L56,559L60,556L66,552L73,552L79,554L86,554L91,554L101,557L107,563L109,570L113,576L114,582L118,585Z"/>
+        <text class="ms-pv__label" x="85" y="656" text-anchor="middle">La Réunion</text>
+        {%- for block in section.blocks -%}
+          {%- assign letter = letters[forloop.index0] -%}
+          <a class="ms-pv__pin" href="#point-{{ letter }}" aria-label="{{ letter }} : {{ block.settings.name | escape }}">
+            <circle cx="{{ block.settings.x }}" cy="{{ block.settings.y }}" r="21"/>
+            <text x="{{ block.settings.x }}" y="{{ block.settings.y }}" dy=".35em" text-anchor="middle" aria-hidden="true">{{ letter }}</text>
+          </a>
+        {%- endfor -%}
+      </svg>
+      <ol class="ms-pv__list" role="list">
+        {%- for block in section.blocks -%}
+          {%- assign letter = letters[forloop.index0] -%}
+          {%- assign query = block.settings.name | append: ', ' | append: block.settings.address | append: ', ' | append: block.settings.city -%}
+          <li class="ms-pv__item" id="point-{{ letter }}" {{ block.shopify_attributes }}>
+            <span class="ms-pv__letter" aria-hidden="true">{{ letter }}</span>
+            <div>
+              <h2 class="ms-pv__name">{{ block.settings.name }}</h2>
+              <p class="ms-pv__addr">{{ block.settings.address }}<br>{{ block.settings.city }}</p>
+              <a class="ms-pv__go" href="https://www.google.com/maps/search/?api=1&query={{ query | url_encode }}" target="_blank" rel="noopener" aria-label="Voir l’itinéraire vers {{ block.settings.name | escape }}">Voir l’itinéraire</a>
+            </div>
+          </li>
+        {%- endfor -%}
+      </ol>
+    </div>
+    {%- if section.settings.cta_label != blank -%}
+      <div class="ms-pv__cta">
+        <p class="ms-pv__cta-title">{{ section.settings.cta_title }}</p>
+        <a class="ms-pv__btn" href="{{ section.settings.cta_link | default: '/pages/professionnels' }}">{{ section.settings.cta_label }}</a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+<style>
+  .ms-pv{background:var(--ms-pv-bg);color:var(--ms-pv-ink);padding:56px 22px 64px}
+  .ms-pv__inner{max-width:1100px;margin:0 auto}
+  .ms-pv__head{text-align:center;max-width:640px;margin:0 auto 36px}
+  .ms-pv__title{margin:0 0 14px;font-family:var(--font-accent--family,'Playfair Display',serif);font-weight:400;font-size:clamp(34px,7vw,56px);line-height:1.1;color:var(--ms-pv-ink);text-wrap:balance}
+  .ms-pv__intro{font-size:16px;line-height:1.7}
+  .ms-pv__intro p{margin:0}
+  .ms-pv__cols{display:grid;gap:36px}
+  .ms-pv__map{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}
+  .ms-pv__land{fill:#fff;stroke:var(--ms-pv-accent);stroke-width:1.5;stroke-linejoin:round}
+  .ms-pv__box{fill:none;stroke:var(--ms-pv-accent);stroke-width:1}
+  .ms-pv__label{font-size:18px;fill:var(--ms-pv-ink)}
+  .ms-pv__pin circle{fill:var(--ms-pv-pin);stroke:var(--ms-pv-ink);stroke-width:1.5}
+  .ms-pv__pin text{fill:var(--ms-pv-ink);font-size:22px;font-weight:600}
+  .ms-pv__pin:focus-visible{outline:none}
+  .ms-pv__pin:is(:hover,:focus-visible) circle{fill:var(--ms-pv-ink)}
+  .ms-pv__pin:is(:hover,:focus-visible) text{fill:#fff}
+  .ms-pv__pin:focus-visible circle{stroke:var(--ms-pv-ink);stroke-width:5}
+  .ms-pv__list{list-style:none;margin:0;padding:0}
+  .ms-pv__item{display:grid;grid-template-columns:40px 1fr;gap:16px;margin:0;padding:22px 0;border-top:1px solid rgba(43,30,22,.2);scroll-margin-top:140px}
+  .ms-pv__item:last-child{border-bottom:1px solid rgba(43,30,22,.2)}
+  .ms-pv__letter{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;box-sizing:border-box;border:1px solid var(--ms-pv-ink);background:var(--ms-pv-pin);color:var(--ms-pv-ink);font-weight:600;font-size:17px}
+  .ms-pv__item:target .ms-pv__letter{background:var(--ms-pv-ink);color:#fff}
+  .ms-pv__name{margin:0 0 4px;font-family:var(--font-accent--family,'Playfair Display',serif);font-weight:400;font-size:22px;line-height:1.3;color:var(--ms-pv-ink)}
+  .ms-pv__addr{margin:0 0 6px;font-size:16px;line-height:1.6}
+  .ms-pv__go{display:inline-block;padding:6px 0;color:var(--ms-pv-accent);font-weight:600;font-size:15px;text-decoration:underline;text-underline-offset:4px}
+  .ms-pv__cta{margin-top:56px;text-align:center}
+  .ms-pv__cta-title{margin:0 0 20px;font-family:var(--font-accent--family,'Playfair Display',serif);font-size:clamp(24px,5vw,34px);line-height:1.25}
+  .ms-pv__btn{display:inline-block;padding:16px 32px;border-radius:999px;background:var(--ms-pv-accent);color:#fff;font-weight:600;font-size:15px;text-decoration:none}
+  .ms-pv__btn:focus-visible,.ms-pv__go:focus-visible{outline:2px solid var(--ms-pv-ink);outline-offset:3px}
+  @media (min-width:900px){
+    .ms-pv{padding:88px 40px 104px}
+    .ms-pv__head{margin-bottom:56px}
+    .ms-pv__cols{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:64px;align-items:center}
+  }
+</style>
+{% schema %}
+{
+  "name": "Points de vente · Carte",
+  "tag": "div",
+  "max_blocks": 26,
+  "settings": [
+    { "type": "text", "id": "title", "label": "Titre", "default": "Où trouver Mysilk ?" },
+    { "type": "richtext", "id": "text", "label": "Texte" },
+    { "type": "text", "id": "cta_title", "label": "Appel aux pros (texte)", "default": "Votre boutique ici ?" },
+    { "type": "text", "id": "cta_label", "label": "Appel aux pros (bouton)", "default": "Devenir revendeur" },
+    { "type": "url", "id": "cta_link", "label": "Appel aux pros (lien)", "info": "Par défaut : page Professionnels" },
+    { "type": "color", "id": "bg", "label": "Fond", "default": "#EDEBE7" },
+    { "type": "color", "id": "ink", "label": "Texte", "default": "#2B1E16" },
+    { "type": "color", "id": "accent", "label": "Accent", "default": "#2B1E16" },
+    { "type": "color", "id": "pin", "label": "Repères A, B, C", "default": "#F1D08D" }
+  ],
+  "blocks": [
+    { "type": "point", "name": "Point de vente", "settings": [
+      { "type": "text", "id": "name", "label": "Nom", "default": "Nom de la boutique" },
+      { "type": "text", "id": "address", "label": "Rue" },
+      { "type": "text", "id": "city", "label": "Code postal et ville" },
+      { "type": "number", "id": "x", "label": "Repère : depuis la gauche (0 à 600)", "default": 300 },
+      { "type": "number", "id": "y", "label": "Repère : depuis le haut (20 à 675)", "default": 300 }
+    ] }
+  ],
+  "presets": [{ "name": "Points de vente · Carte" }]
+}
+{% endschema %}

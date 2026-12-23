@@ -1,0 +1,19 @@
+{
+  "sections": {
+    "carte": {
+      "type": "mysilk-points-de-vente",
+      "blocks": {
+        "a": { "type": "point", "settings": { "name": "Grande Pharmacie de la Part-Dieu", "address": "10-12 boulevard Marius Vivier Merle", "city": "69003 Lyon", "x": 388, "y": 331 } },
+        "b": { "type": "point", "settings": { "name": "Le Grimoire d’Émilie", "address": "44 rue des Alpes", "city": "26000 Valence", "x": 390, "y": 380 } },
+        "c": { "type": "point", "settings": { "name": "Bouclissime", "address": "39 rue Roger Renzo", "city": "13008 Marseille", "x": 413, "y": 471 } },
+        "d": { "type": "point", "settings": { "name": "Madame Marotte", "address": "", "city": "97435 Saint-Gilles, La Réunion", "x": 52, "y": 582 } }
+      },
+      "block_order": ["a", "b", "c", "d"],
+      "settings": {
+        "title": "Où trouver Mysilk ?",
+        "text": "<p>Envie de voir et de toucher la soie avant de choisir ? Retrouvez nos accessoires dans ces points de vente.</p>"
+      }
+    }
+  },
+  "order": ["carte"]
+}

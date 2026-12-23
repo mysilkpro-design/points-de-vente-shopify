@@ -1,0 +1,89 @@
+{% comment %}
+  MYSILK - Page Professionnels : formulaire de demande revendeur (formulaire de contact Shopify).
+{% endcomment %}
+<section id="formulaire-pro" class="ms-pf" style="--ms-pf-bg: {{ section.settings.bg }}; --ms-pf-ink: {{ section.settings.ink }}; --ms-pf-accent: {{ section.settings.accent }};">
+  <div class="ms-pf__inner">
+    <h2 class="ms-pf__title">{{ section.settings.title }}</h2>
+    {%- form 'contact', id: 'ms-pro-form', class: 'ms-pf__form' -%}
+      {%- if form.posted_successfully? -%}
+        <p class="ms-pf__ok" role="status">{{ section.settings.success }}</p>
+      {%- endif -%}
+      {%- if form.errors -%}
+        <div class="ms-pf__err" role="alert">{{ form.errors | default_errors }}</div>
+      {%- endif -%}
+      <input type="hidden" name="contact[Demande]" value="Devenir revendeur">
+      <div class="ms-pf__field">
+        <label for="ms-pf-nom">Nom</label>
+        <input id="ms-pf-nom" type="text" name="contact[name]" autocomplete="name" value="{{ form.name | escape }}" required>
+      </div>
+      <div class="ms-pf__field">
+        <label for="ms-pf-etab">Établissement</label>
+        <input id="ms-pf-etab" type="text" name="contact[Établissement]" autocomplete="organization" required>
+      </div>
+      <div class="ms-pf__field">
+        <label for="ms-pf-type">Type d’activité</label>
+        <select id="ms-pf-type" name="contact[Type d'activité]" required>
+          <option value="">Choisir</option>
+          {%- assign activities = section.settings.activities | newline_to_br | strip_newlines | split: '<br />' -%}
+          {%- for activity in activities -%}
+            <option value="{{ activity | strip | escape }}">{{ activity | strip | escape }}</option>
+          {%- endfor -%}
+        </select>
+      </div>
+      <div class="ms-pf__field">
+        <label for="ms-pf-ville">Ville</label>
+        <input id="ms-pf-ville" type="text" name="contact[Ville]" autocomplete="address-level2" required>
+      </div>
+      <div class="ms-pf__field">
+        <label for="ms-pf-mail">E-mail</label>
+        <input id="ms-pf-mail" type="email" name="contact[email]" autocomplete="email" value="{{ form.email | escape }}" required>
+      </div>
+      <div class="ms-pf__field">
+        <label for="ms-pf-tel">Téléphone (facultatif)</label>
+        <input id="ms-pf-tel" type="tel" name="contact[phone]" autocomplete="tel" value="{{ form.phone | escape }}">
+      </div>
+      <div class="ms-pf__field ms-pf__field--full">
+        <label for="ms-pf-msg">Message (facultatif)</label>
+        <textarea id="ms-pf-msg" name="contact[body]" rows="5">{{ form.body | escape }}</textarea>
+      </div>
+      <button class="ms-pf__btn" type="submit">{{ section.settings.button }}</button>
+    {%- endform -%}
+  </div>
+</section>
+<style>
+  .ms-pf{background:var(--ms-pf-bg);color:var(--ms-pf-ink);padding:64px 22px;scroll-margin-top:120px}
+  .ms-pf__inner{max-width:760px;margin:0 auto}
+  .ms-pf__title{margin:0 0 36px;text-align:center;font-family:var(--font-accent--family,'Playfair Display',serif);font-weight:400;font-size:clamp(30px,6vw,46px);line-height:1.15;color:var(--ms-pf-ink)}
+  .ms-pf__form{display:grid;gap:20px}
+  .ms-pf__field{display:grid;gap:8px;min-width:0}
+  .ms-pf__field label{font-size:15px;font-weight:600}
+  .ms-pf .ms-pf__field :is(input,select,textarea){width:100%;box-sizing:border-box;margin:0;padding:14px 16px;border:1px solid #8a7d74;border-radius:12px;background-color:#fff;color:var(--ms-pf-ink);font:inherit;font-size:16px;line-height:1.4}
+  .ms-pf .ms-pf__field :is(input,select){height:52px}
+  .ms-pf .ms-pf__field textarea{resize:vertical}
+  .ms-pf .ms-pf__field :is(input,select,textarea):focus-visible{outline:2px solid var(--ms-pf-accent);outline-offset:2px}
+  .ms-pf__btn{justify-self:center;margin-top:8px;padding:16px 36px;border:0;border-radius:999px;background:var(--ms-pf-accent);color:#fff;font:inherit;font-size:16px;font-weight:600;cursor:pointer}
+  .ms-pf__btn:focus-visible{outline:2px solid var(--ms-pf-ink);outline-offset:3px}
+  .ms-pf__ok,.ms-pf__err{margin:0;padding:16px 20px;border-radius:12px;background:#edebe7}
+  .ms-pf__err{color:#8f1d1d}
+  @media (min-width:750px){
+    .ms-pf{padding:96px 40px}
+    .ms-pf__form{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .ms-pf__field--full,.ms-pf__btn,.ms-pf__ok,.ms-pf__err{grid-column:1 / -1}
+  }
+</style>
+{% schema %}
+{
+  "name": "Pro · Formulaire",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Titre", "default": "Parlons de votre projet" },
+    { "type": "textarea", "id": "activities", "label": "Types d'activité", "info": "Un par ligne", "default": "Salon de coiffure\nInstitut\nPharmacie\nBoutique\nAutre" },
+    { "type": "text", "id": "button", "label": "Bouton", "default": "Devenir revendeur" },
+    { "type": "text", "id": "success", "label": "Message après envoi", "default": "Merci ! Votre demande est bien envoyée. Nous vous recontactons pour parler de votre activité." },
+    { "type": "color", "id": "bg", "label": "Fond", "default": "#FFFFFF" },
+    { "type": "color", "id": "ink", "label": "Texte", "default": "#2B1E16" },
+    { "type": "color", "id": "accent", "label": "Accent", "default": "#2B1E16" }
+  ],
+  "presets": [{ "name": "Pro · Formulaire" }]
+}
+{% endschema %}
